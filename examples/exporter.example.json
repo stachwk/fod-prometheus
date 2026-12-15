@@ -1,0 +1,10 @@
+{
+  "command": ["fod-monitor", "cluster", "--json"],
+  "slots": {
+    "client_a": {"host_name": "example-client-a", "mountpoint": "/mnt/fod"},
+    "client_b": {"host_name": "example-client-b", "mountpoint": "/mnt/fod"}
+  },
+  "interval_seconds": 10,
+  "timeout_seconds": 5,
+  "max_sample_age_seconds": 30
+}

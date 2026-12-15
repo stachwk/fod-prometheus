@@ -1,0 +1,8 @@
+# Prometheus must run on the same host/network namespace as the exporter.
+global:
+  scrape_interval: 10s
+scrape_configs:
+  - job_name: fod
+    scrape_timeout: 5s
+    static_configs:
+      - targets: ['127.0.0.1:9818']

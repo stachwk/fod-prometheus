@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+config.local.json
+*.local.json
+.env
+*.pgpass
+*.log
+captures/
