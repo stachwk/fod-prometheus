@@ -80,3 +80,5 @@ This is an offline regression, not live exporter performance validation.
   overhead measurements remain required before production.
 
 OBS-01D must follow the [dynamic PostgreSQL block geometry contract](docs/postgresql-geometry.md).
+
+Experimental PG18 supplemental collector: [deployment and semantics](docs/postgresql-collector.md).

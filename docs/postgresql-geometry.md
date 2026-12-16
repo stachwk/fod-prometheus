@@ -1,6 +1,6 @@
 # OBS-01D — Dynamic PostgreSQL block geometry
 
-Status: approved design requirement; implementation and live qualification pending.
+Status: experimental supplemental collector implemented; live qualification pending.
 Applies to the supplemental PostgreSQL collector, upstream postgres_exporter
 qualification, recording rules, dashboards and later PGOPT-01 benchmarks.
 The FOD 3.5.22 runtime and existing FOD exporter are unchanged.
@@ -53,7 +53,8 @@ WAL segment size and Linux page size independent.
 - `fod_pg_wal_block_size_bytes`
 - `fod_pg_wal_segment_size_bytes`
 
-These names are reserved proposals, not metrics emitted by 0.1.0.
+These names are implemented in the separate experimental PG18 collector,
+not the original FOD-only exporter. See [collector documentation](postgresql-collector.md).
 Use a bounded target alias if collecting several PostgreSQL servers.
 
 ## Acceptance gates
