@@ -78,3 +78,5 @@ This is an offline regression, not live exporter performance validation.
   metrics. Integrate external host/PostgreSQL exporters in OBS-01D.
 - Live privilege validation, concurrent mount behavior, failure isolation and
   overhead measurements remain required before production.
+
+OBS-01D must follow the [dynamic PostgreSQL block geometry contract](docs/postgresql-geometry.md).

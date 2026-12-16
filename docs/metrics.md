@@ -135,3 +135,9 @@ https://prometheus.io/docs/instrumenting/exposition_formats/.
 | `fod_heartbeat_age_seconds` | gauge | session.heartbeat_age_seconds (outside stats) | 1 |
 | `fod_telemetry_publish_interval_seconds` | gauge | publish_interval_millis | 0.001 |
 | `fod_telemetry_discontinuities_total` | counter | exporter-derived per slot | 1 |
+
+## PostgreSQL integration (planned)
+
+The supplemental collector and upstream exporter qualification must follow the
+[dynamic PostgreSQL block geometry contract](postgresql-geometry.md).
+The FOD-only v1 allowlist above is unchanged.
