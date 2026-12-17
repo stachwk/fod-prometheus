@@ -7,6 +7,8 @@ production-qualified or publicly licensed release.
 
 ## Run locally
 
+**First installation:** [step-by-step guide](docs/first-install.md) · [instrukcja po polsku](docs/first-install.pl.md). Start here for prerequisites, configuration, expected outputs and verification of both exporters.
+
 For a complete explanation of `config.local.json`, session selectors,
 PostgreSQL connection settings and the separate PG18 collector config,
 see the [configuration guide](docs/configuration.md).
@@ -99,6 +101,8 @@ separate scopes. PostgreSQL counters are not FOD session counters. In
 particular, cluster-wide WAL and I/O activity must not be attributed to an
 individual FOD mount or database without additional evidence.
 
-Outstanding gates include a complete non-superuser exporter invocation,
-upstream postgres_exporter compatibility review and deployment-level
-qualification. No FOD or PostgreSQL runtime changes are required.
+The isolated PostgreSQL 18.7 non-superuser end-to-end invocation passed
+(OBS-01D.9D, including 34/34 regression tests). Remaining gates include
+upstream postgres_exporter compatibility review, production TLS/authentication,
+FOD session exporter privilege qualification and deployment-level validation.
+No FOD or PostgreSQL runtime changes are required.

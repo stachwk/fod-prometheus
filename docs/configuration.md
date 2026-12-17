@@ -1,5 +1,8 @@
 # Configuration guide
 
+New installation? Follow the [English step-by-step guide](first-install.md) or
+[Polish walkthrough](first-install.pl.md) before using this parameter reference.
+
 This guide covers the independent FOD session exporter (`config.local.json`)
 and the experimental PostgreSQL 18 supplemental collector
 (`pg-exporter.local.json`). They have separate configuration formats.
