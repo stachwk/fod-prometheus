@@ -32,7 +32,7 @@ python3 -m unittest discover -s tests -q
 
 ## 3. Eksporter sesji FOD — ustal prawdziwy identyfikator sesji
 
-Użyj osobnego konta PostgreSQL z prawem **tylko do odczytu**, z uprawnieniami sprawdzonymi dla konkretnego schematu FOD. Samo `pg_monitor` nie zapewnia dostępu do tabel FOD. Hasło trzymaj w pliku libpq z uprawnieniami 0600, a połączenia zdalne zabezpiecz weryfikowanym TLS. Nie zapisuj haseł w JSON ani argumentach poleceń.
+Użyj osobnego konta PostgreSQL z prawem **tylko do odczytu**, z uprawnieniami sprawdzonymi dla konkretnego schematu FOD. [Utworzenie roli i konta monitoringu — krok po kroku](monitor-role.pl.md). Samo `pg_monitor` nie zapewnia dostępu do tabel FOD. Hasło trzymaj w pliku libpq z uprawnieniami 0600, a połączenia zdalne zabezpiecz weryfikowanym TLS. Nie zapisuj haseł w JSON ani argumentach poleceń.
 
 ```bash
 export PGPASSFILE=/secure/path/monitor.pgpass
