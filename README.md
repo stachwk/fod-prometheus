@@ -22,6 +22,8 @@ non-sensitive aliases and exact selectors. If a host has several mounts, use the
 mountpoint selector. A configured slot must match exactly one live session.
 Never add credentials to the command list or the repository.
 
+See [step-by-step monitoring role setup](docs/monitor-role.md) ([Polski](docs/monitor-role.pl.md)) for the NOLOGIN permission role and separate LOGIN account.
+
 Configure a **dedicated restricted read-only database role**, protected libpq
 password file and TLS for remote connections. The administrator must validate the
 actual grants for the installed schema; `pg_monitor` alone does not grant SELECT
@@ -33,7 +35,7 @@ in the service environment (replace placeholders, no password in DSN):
 
 ```bash
 export PGPASSFILE=/secure/path/monitor.pgpass
-export FOD_MONITOR_DSN="host=primary.example.invalid port=5432 dbname=foddbname user=fod_observer sslmode=verify-full connect_timeout=3 options='-c default_transaction_read_only=on -c statement_timeout=3000 -c lock_timeout=1000'"
+export FOD_MONITOR_DSN="host=primary.example.invalid port=5432 dbname=foddbname user=fod_monitor_login sslmode=verify-full connect_timeout=3 options='-c default_transaction_read_only=on -c statement_timeout=3000 -c lock_timeout=1000'"
 python3 exporter.py --config config.local.json --once --verbose 1
 python3 exporter.py --config config.local.json --verbose 1
 ```

@@ -32,11 +32,11 @@ python3 -m unittest discover -s tests -q
 
 ## 3. FOD session exporter — configure a real session
 
-First verify the monitor using a dedicated **read-only** PostgreSQL role. Set its actual grants for the installed FOD schema; `pg_monitor` membership alone does not grant FOD table access. Use a protected libpq password file (mode 0600) and validated TLS for remote connections. Do not put credentials in the JSON file or shell arguments.
+First verify the monitor using a dedicated **read-only** PostgreSQL role. See [step-by-step creation of the monitoring role and login](monitor-role.md). Set its actual grants for the installed FOD schema; `pg_monitor` membership alone does not grant FOD table access. Use a protected libpq password file (mode 0600) and validated TLS for remote connections. Do not put credentials in the JSON file or shell arguments.
 
 ```bash
 export PGPASSFILE=/secure/path/monitor.pgpass
-export FOD_MONITOR_DSN="host=primary.example.invalid port=5432 dbname=foddbname user=fod_observer sslmode=verify-full connect_timeout=3 options='-c default_transaction_read_only=on -c statement_timeout=3000 -c lock_timeout=1000'"
+export FOD_MONITOR_DSN="host=primary.example.invalid port=5432 dbname=foddbname user=fod_monitor_login sslmode=verify-full connect_timeout=3 options='-c default_transaction_read_only=on -c statement_timeout=3000 -c lock_timeout=1000'"
 fod-monitor cluster --json
 ```
 
