@@ -22,6 +22,8 @@ non-sensitive aliases and exact selectors. If a host has several mounts, use the
 mountpoint selector. A configured slot must match exactly one live session.
 Never add credentials to the command list or the repository.
 
+See [step-by-step monitoring role setup](docs/monitor-role.md) ([Polski](docs/monitor-role.pl.md)) for the NOLOGIN permission role and separate LOGIN account.
+
 Configure a **dedicated restricted read-only database role**, protected libpq
 password file and TLS for remote connections. The administrator must validate the
 actual grants for the installed schema; `pg_monitor` alone does not grant SELECT
