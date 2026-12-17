@@ -7,6 +7,10 @@ production-qualified or publicly licensed release.
 
 ## Run locally
 
+For a complete explanation of `config.local.json`, session selectors,
+PostgreSQL connection settings and the separate PG18 collector config,
+see the [configuration guide](docs/configuration.md).
+
 Linux, Python 3.9+ (standard library only), compatible `fod-monitor` executable on
 PATH, and a connection to the authoritative primary. Run as an unprivileged user.
 Copy the example configuration to `config.local.json` (ignored by Git), choose
