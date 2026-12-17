@@ -7,6 +7,8 @@ production-qualified or publicly licensed release.
 
 ## Run locally
 
+**Upgrade:** [step-by-step guide](docs/upgrade-walkthrough.md) · [instrukcja po polsku](docs/upgrade-walkthrough.pl.md).
+
 **First installation:** [step-by-step guide](docs/first-install.md) · [instrukcja po polsku](docs/first-install.pl.md). Start here for prerequisites, configuration, expected outputs and verification of both exporters.
 
 For a complete explanation of `config.local.json`, session selectors,
