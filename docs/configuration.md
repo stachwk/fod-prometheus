@@ -64,7 +64,7 @@ export PGPASSFILE=/secure/path/monitor.pgpass
 export FOD_MONITOR_DSN="host=primary.example.invalid port=5432 dbname=foddbname user=fod_observer sslmode=verify-full connect_timeout=3 options='-c default_transaction_read_only=on -c statement_timeout=3000 -c lock_timeout=1000'"
 ```
 
-Use a dedicated restricted read-only role, a protected libpq password file
+Follow the [dedicated role and login setup](monitor-role.md) ([Polski](monitor-role.pl.md)). The NOLOGIN `fod_observer` role is not itself a login account; connect as `fod_monitor_login` after granting membership. Use a dedicated restricted read-only role, a protected libpq password file
 and certificate validation for remote connections. Do not put credentials
 in command arguments or committed configuration. The required grants depend
 on the installed FOD schema: `pg_monitor` membership alone does not grant
