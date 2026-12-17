@@ -62,6 +62,9 @@ Use continuous mode for observing changes. See [metric contract](docs/metrics.md
 
 ## Validation
 
+**FOD session exporter local validation (2026-12-17):** [results and limitations](docs/session-exporter-validation.md) · [wyniki po polsku](docs/session-exporter-validation.pl.md). On lt7300, restricted-role collection, HTTP 200 and 34/34 unit tests passed; both historical session samples were stale, so `fod_collector_up=1` and `fod_telemetry_up=0` were expected. Fresh-client and production qualification remain open.
+
+
 ```bash
 python3 -m unittest discover -s tests -v
 ```
