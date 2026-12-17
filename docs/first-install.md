@@ -36,7 +36,7 @@ First verify the monitor using a dedicated **read-only** PostgreSQL role. Set it
 
 ```bash
 export PGPASSFILE=/secure/path/monitor.pgpass
-export FOD_MONITOR_DSN="host=primary.example.invalid port=5432 dbname=foddbname user=fod_observer sslmode=verify-full connect_timeout=3 options='-c default_transaction_read_only=on -c statement_timeout=3000 -c lock_timeout=1000'"
+export FOD_MONITOR_DSN="host=primary.example.invalid port=5432 dbname=foddbname user=fod_monitor_login sslmode=verify-full connect_timeout=3 options='-c default_transaction_read_only=on -c statement_timeout=3000 -c lock_timeout=1000'"
 fod-monitor cluster --json
 ```
 
