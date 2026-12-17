@@ -3,7 +3,7 @@
 Run independently of the FOD session exporter. No changes to FOD 3.5.22.
 Use Python 3.9+ and psql on PATH. Set standard libpq PGHOST, PGPORT,
 PGDATABASE, PGUSER, PGPASSFILE, PGCONNECT_TIMEOUT and appropriate TLS settings.
-Use a dedicated least-privilege account (grants still require live qualification);
+Use a dedicated least-privilege account (isolated PostgreSQL 18.7 login and exporter tests passed; production access must be validated separately);
 never put passwords in command arguments. One target per process, loopback only.
 
 ```bash
@@ -58,8 +58,24 @@ a two-CPU quota and 1 GiB memory. Durability settings `fsync`,
 - Direct SQL confirmed PostgreSQL 18 `pg_stat_io` byte fields,
   millisecond timing units, WAL counters and reset markers.
 - The five statistical views were readable under a temporary
-  non-superuser, non-login role using `SET ROLE`. This was a
-  transactional permission check, not a complete exporter login test.
+  non-superuser, non-login role using `SET ROLE` (OBS-01D.8C).
+- OBS-01D.9A: `PUBLIC` had `SELECT` on `pg_settings`,
+  `pg_stat_bgwriter`, `pg_stat_checkpointer`, `pg_stat_database`,
+  `pg_stat_io` and `pg_stat_wal` in the isolated PostgreSQL 18.7 instance.
+- OBS-01D.9B: a separate `LOGIN` role authenticated successfully with
+  `NOSUPERUSER`, `NOCREATEDB`, `NOCREATEROLE`, `NOREPLICATION`, and no
+  membership in `pg_monitor`.
+- OBS-01D.9C: the restricted role executed the collector's actual SQL
+  in a read-only transaction; the JSON snapshot, WAL counter and
+  `PgExporter.render()` checks passed. The first WAL sample correctly
+  established a zero-valued exported baseline.
+- OBS-01D.9D: the actual `pg_exporter.py --once` process produced
+  `fod_pg_collector_up 1`, the 8192-byte block geometry, the initial
+  WAL counter baseline and zero discontinuities under the restricted
+  role. The temporary role was dropped, 34/34 regression tests passed,
+  and the local `main` working tree remained clean.
+  The test used Docker's isolated local PostgreSQL connection; it did
+  not qualify a production TLS/password authentication deployment.
 
 The live 8 KiB snapshot had three I/O object groups: `relation`,
 `temp_relation` and `wal`. Its 79 underlying `pg_stat_io` rows shared
@@ -104,12 +120,11 @@ A 10-second polling interval remains the practical default;
 sampling frequency. These are operational choices, not a
 production performance guarantee.
 
-Remaining acceptance work includes an end-to-end invocation with
-a separately authenticated restricted account, upstream
-postgres_exporter metric/recording-rule compatibility, and
-deployment-level qualification. Do not treat successful
-`SET ROLE` reads as proof of the complete least-privilege
-deployment.
+The isolated end-to-end restricted-login test is complete (OBS-01D.9D).
+Remaining acceptance work includes upstream postgres_exporter
+metric/recording-rule compatibility, deployment-level qualification,
+and validation of production authentication, TLS and grants.
+The isolated test does not establish production readiness.
 
 See [geometry contract](postgresql-geometry.md).
 
