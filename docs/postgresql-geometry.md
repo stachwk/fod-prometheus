@@ -1,6 +1,9 @@
 # OBS-01D — Dynamic PostgreSQL block geometry
 
-Status: experimental supplemental collector implemented; live qualification pending.
+Status: experimental supplemental collector implemented; isolated PostgreSQL
+18.7 8 KiB live-snapshot qualification completed on 2026-12-17.
+Earlier 32 KiB qualification was reported in OBS-01D work; upstream
+exporter and production deployment qualification remain open.
 Applies to the supplemental PostgreSQL collector, upstream postgres_exporter
 qualification, recording rules, dashboards and later PGOPT-01 benchmarks.
 The FOD 3.5.22 runtime and existing FOD exporter are unchanged.
@@ -75,6 +78,19 @@ Use a bounded target alias if collecting several PostgreSQL servers.
 6. Verify read-only least-privilege collection, bounded cost, and consistent
    target attribution before enabling dashboards.
 
+## Acceptance status (2026-12-17)
+
+Synthetic geometry and reset tests passed. A live PostgreSQL 18.7
+8 KiB snapshot was checked against the supplemental collector's
+conversion logic, including direct byte counters, database block
+conversions, WAL geometry and I/O timing units. Earlier isolated
+32 KiB validation was also reported.
+
+These results apply to the supplemental collector, not automatically
+to upstream postgres_exporter, dashboards or recording rules.
+Upstream metric compatibility and complete restricted-account
+deployment remain open. No production qualification is claimed.
+
 No PostgreSQL setting, FOD release artifact or heartbeat interval is changed
-by this requirement. Do not declare the collector compatible until the
-acceptance gates have been exercised.
+by this requirement. Do not declare the complete OBS-01D integration
+compatible until the remaining acceptance gates have been exercised.

@@ -41,9 +41,76 @@ Prometheus restart and discontinuity guards remain necessary. On failure,
 affected metrics are withheld; collector health is independent of HTTP up.
 A healthy collector does not guarantee every optional field exists.
 
-Tests use synthetic data for all six data page sizes. Actual PostgreSQL 18
-8 KiB and 32 KiB qualification, upstream exporter audit, restricted grants,
-continuous HTTP integration and overhead tests are still required.
+## Validation evidence (2026-12-17)
+
+The local OBS-01D.8 audit was performed on the isolated
+`fod-obs01d-pg18-8k` PostgreSQL 18.7 instance, using 8192-byte data
+and WAL blocks and 16 MiB WAL segments. The container used `network=none`,
+a two-CPU quota and 1 GiB memory. Durability settings `fsync`,
+`synchronous_commit`, `full_page_writes` and `autovacuum` were enabled.
+
+- The baseline suite passed 34/34 unit tests.
+- Five additional counter/reset/recovery diagnostics passed.
+- Six subprocess diagnostics passed, including timeout, output bounds
+  and child-process termination.
+- Nine live-snapshot conversion tests passed using the collector's
+  actual SQL and `PgExporter.render()`.
+- Direct SQL confirmed PostgreSQL 18 `pg_stat_io` byte fields,
+  millisecond timing units, WAL counters and reset markers.
+- The five statistical views were readable under a temporary
+  non-superuser, non-login role using `SET ROLE`. This was a
+  transactional permission check, not a complete exporter login test.
+
+The live 8 KiB snapshot had three I/O object groups: `relation`,
+`temp_relation` and `wal`. Its 79 underlying `pg_stat_io` rows shared
+one reset timestamp. A mixed-reset production scenario has therefore
+not been demonstrated by this particular live sample.
+
+Earlier isolated 32 KiB PostgreSQL qualification was reported in
+the OBS-01D validation work. Its evidence should remain linked to
+the original test logs; the 2026-12-17 live snapshot specifically
+validated 8 KiB.
+
+## Metric interpretation and limitations
+
+`fod_pg_collector_up=1` confirms that the collector accepted the
+snapshot's required structure. It does not guarantee that every
+individual counter is available or valid. Missing or invalid
+individual counters are omitted rather than replaced with zero.
+
+The first accepted counter sample establishes a baseline. Exported
+counter totals represent observed increments, not PostgreSQL
+lifetime totals. Source changes, reset markers, missing fields
+and counter decreases can create discontinuities. The
+`fod_pg_discontinuities_total` metric counts interruptions in counter
+tracking. A reset or decrease can increment it separately for each
+affected counter series; a source change can increment it once for
+the previous baseline, and missing fields can increment it for each
+removed counter baseline. It is not a count of PostgreSQL reset commands.
+
+PostgreSQL 18 `pg_stat_io` provides byte values directly. Its
+duration fields are converted from milliseconds to seconds.
+`pg_stat_wal.wal_bytes` measures WAL generated, while WAL I/O
+statistics describe a different quantity. They must not be equated.
+With `track_wal_io_timing=off`, WAL timing metrics are omitted;
+absence does not mean zero I/O cost.
+
+In read-only `pgbench -S` tests without CPU throttling, observed
+median TPS differences against the exporter-off baseline were small.
+Mixed-workload `pgbench -N` comparisons were variable and did not
+establish a reproducible performance penalty or improvement.
+A 10-second polling interval remains the practical default;
+5 seconds is suitable for diagnostics and 30 seconds for reduced
+sampling frequency. These are operational choices, not a
+production performance guarantee.
+
+Remaining acceptance work includes an end-to-end invocation with
+a separately authenticated restricted account, upstream
+postgres_exporter metric/recording-rule compatibility, and
+deployment-level qualification. Do not treat successful
+`SET ROLE` reads as proof of the complete least-privilege
+deployment.
+
 See [geometry contract](postgresql-geometry.md).
 
 References: https://www.postgresql.org/docs/18/monitoring-stats.html and

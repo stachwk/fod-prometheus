@@ -82,3 +82,19 @@ This is an offline regression, not live exporter performance validation.
 OBS-01D must follow the [dynamic PostgreSQL block geometry contract](docs/postgresql-geometry.md).
 
 Experimental PG18 supplemental collector: [deployment and semantics](docs/postgresql-collector.md).
+
+### OBS-01D validation status (2026-12-17)
+
+The supplemental collector passed local unit, failure-handling and PostgreSQL
+18.7 snapshot tests on an isolated 8 KiB instance. Earlier isolated 32 KiB qualification was reported in OBS-01D testing;
+the original test logs remain the source of detailed evidence. Overhead
+experiments are summarized in the collector documentation. These results do not qualify the exporter for production.
+
+The original FOD session exporter and supplemental PostgreSQL collector have
+separate scopes. PostgreSQL counters are not FOD session counters. In
+particular, cluster-wide WAL and I/O activity must not be attributed to an
+individual FOD mount or database without additional evidence.
+
+Outstanding gates include a complete non-superuser exporter invocation,
+upstream postgres_exporter compatibility review and deployment-level
+qualification. No FOD or PostgreSQL runtime changes are required.
