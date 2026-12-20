@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Polski](first-install.pl.md) · [Configuration](configuration.md) · [Metric contract](metrics.md)
 
-**Scope:** independent prototype `fod-prometheus 0.1.0` for FOD 3.5.22, plus an **optional** experimental PostgreSQL 18 collector. This walkthrough installs and verifies the exporters; it **does not install FOD, PostgreSQL, or Prometheus server**. First install FOD using [the FOD first-install guide](https://github.com/stachwk/fod-doc/blob/main/docs/first-install.md).
+**Scope:** independent prototype `fod-prometheus 0.1.0` for FOD 3.5.22-3.5.38, plus an **optional** experimental PostgreSQL 18 collector. This walkthrough installs and verifies the exporters; it **does not install FOD, PostgreSQL, or Prometheus server**. First install FOD using [the FOD first-install guide](https://github.com/stachwk/fod-doc/blob/main/docs/first-install.md).
 
 > **Validation status:** Commands were checked against the repository configuration and collector documentation. The full fresh-host sequence has **not** been executed end-to-end. The isolated PostgreSQL 18.7 restricted-login collector test OBS-01D.9D passed, but does not qualify production TLS/authentication or the FOD session exporter.
 

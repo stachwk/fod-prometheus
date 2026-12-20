@@ -1,6 +1,6 @@
 # fod-prometheus — OBS-01B/C prototype 0.1.0
 
-Independent optional exporter for FOD 3.5.22. It consumes `fod-monitor cluster --json`
+Independent optional exporter for FOD 3.5.22-3.5.38. It consumes `fod-monitor cluster --json`
 (cluster schema 1, session schema 2); FOD, its database schema, lease configuration and
 release artifacts remain unchanged. This is a private development bootstrap, not a
 production-qualified or publicly licensed release.
@@ -113,3 +113,7 @@ The isolated PostgreSQL 18.7 non-superuser end-to-end invocation passed
 upstream postgres_exporter compatibility review, production TLS/authentication,
 FOD session exporter privilege qualification and deployment-level validation.
 No FOD or PostgreSQL runtime changes are required.
+
+## Compatibility
+
+See [FOD compatibility](docs/compatibility.md) for accepted versions, contracts and validation limits.

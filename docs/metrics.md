@@ -1,4 +1,4 @@
-# Metric contract v1 — FOD 3.5.22
+# Metric contract v1 — FOD 3.5.22-3.5.38
 
 Source: `fod-monitor cluster --json`, root schema 1, `cluster.sessions[].stats`
 schema 2. Only a read-only session on the primary is accepted. `exporter.py`

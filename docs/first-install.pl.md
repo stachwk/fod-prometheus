@@ -2,7 +2,7 @@
 
 [README](../README.md) · [English](first-install.md) · [Konfiguracja](configuration.md) · [Metryki](metrics.md)
 
-**Zakres:** prototyp `fod-prometheus 0.1.0` dla FOD 3.5.22 i **opcjonalny** kolektor PostgreSQL 18. Ten przewodnik uruchamia eksportery, ale **nie instaluje FOD, PostgreSQL ani serwera Prometheus**. Najpierw zainstaluj FOD według [instrukcji instalacji FOD](https://github.com/stachwk/fod-doc/blob/main/docs/first-install.pl.md).
+**Zakres:** prototyp `fod-prometheus 0.1.0` dla FOD 3.5.22-3.5.38 i **opcjonalny** kolektor PostgreSQL 18. Ten przewodnik uruchamia eksportery, ale **nie instaluje FOD, PostgreSQL ani serwera Prometheus**. Najpierw zainstaluj FOD według [instrukcji instalacji FOD](https://github.com/stachwk/fod-doc/blob/main/docs/first-install.pl.md).
 
 > **Stan weryfikacji:** polecenia porównano z kodem, konfiguracją i dokumentacją repozytorium. Całego scenariusza nie wykonano jeszcze od początku na czystym hoście. Izolowany test kolektora PostgreSQL 18.7 z kontem ograniczonym (OBS-01D.9D) przeszedł, ale nie potwierdza produkcyjnego TLS ani uprawnień eksportera sesji FOD.
 

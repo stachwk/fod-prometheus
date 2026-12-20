@@ -91,11 +91,116 @@ class ExporterTests(unittest.TestCase):
             self.assertIn('fod_collector_up 0\n', self.render(data))
 
     def test_reject_unsupported_schema_and_version(self):
-        for key, value in (("schema_version", 2), ("fod_version", "3.5.23")):
-            data = snapshot(); data[key] = value
-            self.assertIn('fod_collector_up 0\n', self.render(data))
-        data = snapshot(); data["cluster"]["sessions"][0]["stats"]["schema_version"] = 1
-        self.assertIn('fod_telemetry_up{slot="client_a"} 0\n', self.render(data))
+        # Nieznany kontrakt monitora lub wersja spoza zakresu.
+        for key, value in (
+            ("schema_version", 0),
+            ("schema_version", 2),
+            ("schema_version", True),
+            ("schema_version", "1"),
+            ("fod_version", "3.5.21"),
+            ("fod_version", "3.5.39"),
+            ("fod_version", "3.6.0"),
+        ):
+            with self.subTest(key=key, value=value):
+                data = snapshot()
+                data[key] = value
+                text = self.render(data)
+
+                self.assertIn('fod_collector_up 0\n', text)
+                self.assertIn(
+                    'fod_telemetry_up{slot="client_a"} 0\n',
+                    text,
+                )
+                self.assertNotIn('fod_write_bytes_total{', text)
+
+        # Nieznany schemat statystyk nie uniewaznia monitora.
+        for schema in (0, 1, 3, True, "2", None):
+            with self.subTest(session_schema=schema):
+                data = snapshot()
+                data["cluster"]["sessions"][0]["stats"]["schema_version"] = schema
+                text = self.render(data)
+
+                self.assertIn('fod_collector_up 1\n', text)
+                self.assertIn(
+                    'fod_telemetry_up{slot="client_a"} 0\n',
+                    text,
+                )
+                self.assertNotIn('fod_write_bytes_total{', text)
+
+    def test_supported_mixed_versions(self):
+        # Pelna macierz 17 wersji monitora i 17 wersji klienta.
+        versions = [f"3.5.{patch}" for patch in range(22, 39)]
+
+        for monitor in versions:
+            for client in versions:
+                with self.subTest(monitor=monitor, client=client):
+                    exporter = Exporter(
+                        {"client_a": {"host_name": "SECRET_HOSTNAME"}},
+                        30,
+                    )
+
+                    # Pierwsza probka ustanawia baze odniesienia.
+                    data = snapshot()
+                    data["fod_version"] = monitor
+                    data["cluster"]["sessions"][0]["fod_version"] = client
+
+                    text = exporter.render(data).decode()
+
+                    self.assertIn('fod_collector_up 1\n', text)
+                    self.assertIn(
+                        'fod_telemetry_up{slot="client_a"} 1\n',
+                        text,
+                    )
+                    self.assertIn(
+                        'fod_write_bytes_total{slot="client_a"} 0\n',
+                        text,
+                    )
+
+                    # Druga probka musi zwrocic poprawny przyrost.
+                    data = snapshot(2, written=200)
+                    data["fod_version"] = monitor
+                    data["cluster"]["sessions"][0]["fod_version"] = client
+
+                    text = exporter.render(data).decode()
+
+                    self.assertIn(
+                        'fod_write_bytes_total{slot="client_a"} 100\n',
+                        text,
+                    )
+
+    def test_unsupported_client_version(self):
+        # Poprawny monitor nie oznacza poprawnej sesji klienta.
+        for version in (
+            "3.5.21", "3.5.39", "3.6.0", None, True, "3.5.028"
+        ):
+            with self.subTest(client=version):
+                data = snapshot()
+                data["fod_version"] = "3.5.38"
+                data["cluster"]["sessions"][0]["fod_version"] = version
+
+                text = self.render(data)
+
+                self.assertIn('fod_collector_up 1\n', text)
+                self.assertIn(
+                    'fod_telemetry_up{slot="client_a"} 0\n',
+                    text,
+                )
+                self.assertNotIn('fod_write_bytes_total{', text)
+
+    def test_stale_supported_versions(self):
+        # Nowa wersja nie moze omijac kontroli wieku probki.
+        data = snapshot(age=31)
+        data["fod_version"] = "3.5.38"
+        data["cluster"]["sessions"][0]["fod_version"] = "3.5.28"
+
+        text = self.render(data)
+
+        self.assertIn('fod_collector_up 1\n', text)
+        self.assertIn(
+            'fod_telemetry_up{slot="client_a"} 0\n',
+            text,
+        )
+        self.assertNotIn('fod_write_bytes_total{', text)
 
     def test_counter_decrease(self):
         self.render(snapshot())

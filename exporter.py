@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""Read-only adapter for FOD 3.5.22 cluster JSON (contract v1)."""
+"""Read-only adapter for FOD 3.5.22-3.5.38 cluster JSON (contract v1)."""
 import argparse
 import collections
 import json
@@ -71,6 +71,20 @@ TASK_METRICS = [
     ("tasks_backpressure_events_total", "counter", "backpressure_events", 1, "Task backpressure events"),
     ("tasks_elapsed_seconds_total", "counter", "elapsed_micros", 1e-6, "Accumulated task elapsed duration; may overlap"),
 ]
+
+
+# Akceptuj zakres wersji objety analiza kontraktu.
+# Schemat JSON i schemat sesji sa sprawdzane niezaleznie.
+def supported_fod_version(version):
+    if not isinstance(version, str):
+        return False
+
+    match = re.fullmatch(r"3\.5\.(0|[1-9][0-9]{0,2})", version)
+
+    if match is None:
+        return False
+
+    return 22 <= int(match.group(1)) <= 38
 
 
 def uint(value):
@@ -173,7 +187,7 @@ class Exporter:
         source = cluster.get("source") if isinstance(cluster, dict) else None
         sessions = cluster.get("sessions") if isinstance(cluster, dict) else None
         good = (isinstance(data, dict) and type(data.get("schema_version")) is int and data["schema_version"] == 1
-                and data.get("fod_version") == "3.5.22" and isinstance(source, dict)
+                and supported_fod_version(data.get("fod_version")) and isinstance(source, dict)
                 and source.get("role") == "primary-read-only"
                 and all(isinstance(source.get(k), str) and source[k] for k in ("authority", "database"))
                 and isinstance(sessions, list)
@@ -198,7 +212,7 @@ class Exporter:
             age = session.get("sample_age_seconds")
             sid = session.get("session_id")
             publish_ms = stats.get("publish_interval_millis") if isinstance(stats, dict) else None
-            valid = (valid and session.get("fod_version") == "3.5.22" and isinstance(stats, dict)
+            valid = (valid and supported_fod_version(session.get("fod_version")) and isinstance(stats, dict)
                      and type(stats.get("schema_version")) is int and stats["schema_version"] == 2
                      and all(uint(x) for x in (seq, epoch, age, sid, publish_ms))
                      and sid > 0 and epoch > 0 and seq > 0 and stats.get("sample_seq") == seq
