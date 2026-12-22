@@ -11,3 +11,15 @@ Compatibility with FOD releases must be documented separately and supported by v
 A new FOD release does not automatically require a new exporter release.
 
 Prefer minimal, evidence-based fixes. Do not introduce new functionality or architectural changes without explicit approval.
+
+## Distributed deployment assumption
+
+FOD is designed primarily for distributed, multi-host deployments. Never assume
+that PostgreSQL, FOD clients, installers, exporters and Prometheus run on the
+same machine. Single-host deployments are a supported special case, not an
+architectural prerequisite. Use explicitly configured network endpoints and
+credentials; do not assume localhost, a shared Docker network, local container
+access or shared filesystem paths across hosts. Validate remote connectivity
+and component independence where relevant. PostgreSQL remains the logical
+authority for shared filesystem correctness. Do not introduce new functionality
+solely to enforce this rule; apply it to the task at hand.
